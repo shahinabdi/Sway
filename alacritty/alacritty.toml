@@ -1,6 +1,5 @@
 # ~/.config/alacritty/alacritty.toml
-# Alacritty terminal — Nord palette, FiraCode Nerd Font, translucent window
-# (blur comes from SwayFX, see sway/config).
+# Alacritty terminal — swayfx-fedora palette, JetBrains Mono Nerd Font.
 
 # ─────────────────────────────────────────────
 # General
@@ -23,12 +22,16 @@ args = ["--login"]
 # ─────────────────────────────────────────────
 [window]
 dimensions = { columns = 100, lines = 30 }
-dynamic_padding = true
+dynamic_padding = false
 decorations = "Full"
 decorations_theme_variant = "Dark"
-opacity = 0.7
+opacity = 1.0
 title = "Alacritty@CachyOS"
 class = { instance = "Alacritty", general = "Alacritty" }
+
+[window.padding]
+x = 16
+y = 14
 
 [scrolling]
 history = 10000
@@ -38,41 +41,43 @@ multiplier = 3
 # Font
 # ─────────────────────────────────────────────
 [font]
-normal = { family = "FiraCode Nerd Font", style = "Medium" }
-bold = { family = "FiraCode Nerd Font", style = "Bold" }
-italic = { family = "FiraCode Nerd Font", style = "Italic" }
-bold_italic = { family = "FiraCode Nerd Font", style = "Bold Italic" }
+normal = { family = "JetBrainsMono Nerd Font Mono", style = "Regular" }
+bold = { family = "JetBrainsMono Nerd Font Mono", style = "Bold" }
+italic = { family = "JetBrainsMono Nerd Font Mono", style = "Italic" }
+bold_italic = { family = "JetBrainsMono Nerd Font Mono", style = "Bold Italic" }
 size = 12.0
 
 # ─────────────────────────────────────────────
-# Colors — Nord
+# Colors — swayfx-fedora
 # ─────────────────────────────────────────────
 [colors]
 draw_bold_text_with_bright_colors = true
+cursor = { text = "0x121A26", cursor = "0x69A7FF" }
+selection = { text = "0xD6DEEA", background = "0x273344" }
 
 [colors.primary]
-background = "0x2E3440"
-foreground = "0xD8DEE9"
+background = "0x121A26"
+foreground = "0xD6DEEA"
 
 [colors.normal]
-black = "0x3B4252"
-red = "0xBF616A"
-green = "0xA3BE8C"
-yellow = "0xEBCB8B"
-blue = "0x81A1C1"
-magenta = "0xB48EAD"
-cyan = "0x88C0D0"
-white = "0xE5E9F0"
+black = "0x273344"
+red = "0xE57373"
+green = "0x8CCF9B"
+yellow = "0xE6A567"
+blue = "0x69A7FF"
+magenta = "0xB39DDB"
+cyan = "0x82CFFF"
+white = "0xD6DEEA"
 
 [colors.bright]
-black = "0x4C566A"
-red = "0xBF616A"
-green = "0xA3BE8C"
-yellow = "0xEBCB8B"
-blue = "0x81A1C1"
-magenta = "0xB48EAD"
-cyan = "0x8FBCBB"
-white = "0xECEFF4"
+black = "0x7D90AB"
+red = "0xE57373"
+green = "0x8CCF9B"
+yellow = "0xE6A567"
+blue = "0xA9C9F5"
+magenta = "0xC3B1E1"
+cyan = "0xA9E8FF"
+white = "0xFFFFFF"
 
 # ─────────────────────────────────────────────
 # Selection / cursor / mouse

@@ -139,10 +139,10 @@ fi
 # ─────────────────────────────────────────────
 ALL_PKGS=(
     waybar wofi alacritty wl-clipboard
-    xdg-desktop-portal-wlr xdg-desktop-portal xorg-xwayland
+    xdg-desktop-portal-wlr xdg-desktop-portal xorg-xwayland curl unzip
     grim slurp swappy swaylock-effects swayidle brightnessctl playerctl
     pipewire pipewire-pulse wireplumber
-    polkit-gnome ttf-jetbrains-mono-nerd ttf-firacode-nerd jq starship
+    polkit-gnome jq starship
     mako swayfx awww
 )
 
@@ -197,6 +197,50 @@ else
     log "Skipping package installation (--no-pkgs)."
 fi
 
+install_jetbrains_font() {
+    local font_url="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.zip"
+    local font_dir="$HOME/.local/share/fonts/JetBrainsMono"
+    local tmpdir
+    local archive
+
+    if [ "$DRY_RUN" = 1 ]; then
+        log "Installing JetBrains Mono Nerd Font from the v3.5.1 release."
+        echo "+ mkdir -p $font_dir"
+        echo "+ download $font_url to a temporary directory"
+        echo "+ install font files into $font_dir and refresh fc-cache"
+        return
+    fi
+
+    if ! command -v curl >/dev/null 2>&1 || ! command -v unzip >/dev/null 2>&1; then
+        warn "curl and unzip are required to install JetBrains Mono Nerd Font."
+        return 1
+    fi
+
+    tmpdir="$(mktemp -d)"
+    archive="$tmpdir/JetBrainsMono.zip"
+    if ! curl -fL --retry 3 --silent --show-error "$font_url" -o "$archive"; then
+        rm -rf "$tmpdir"
+        return 1
+    fi
+
+    mkdir -p "$font_dir"
+    find "$font_dir" -maxdepth 1 -type f \
+        \( -name 'JetBrainsMono*.ttf' -o -name 'JetBrainsMono*.otf' \) -delete
+    unzip -q "$archive" -d "$tmpdir/extracted"
+    find "$tmpdir/extracted" -type f \
+        \( -name '*.ttf' -o -name '*.otf' \) \
+        -exec install -m 644 {} "$font_dir/" \;
+    rm -rf "$tmpdir"
+
+    if command -v fc-cache >/dev/null 2>&1; then
+        fc-cache -f "$font_dir"
+    fi
+    log "JetBrains Mono Nerd Font installed in $font_dir."
+}
+
+log "Installing JetBrains Mono Nerd Font..."
+install_jetbrains_font || warn "JetBrains Mono Nerd Font installation failed."
+
 # Detect existing keyboard layout preference before backing up configs
 if [ -z "$LAYOUT" ] && [ -f "$CONFIG_DIR/sway/config" ]; then
     if grep -q "xkb_layout us" "$CONFIG_DIR/sway/config"; then
@@ -221,10 +265,14 @@ for d in "${DIRS[@]}"; do
     if [ -e "$dst" ] || [ -L "$dst" ]; then
         if [ "$backed_up" = 0 ]; then
             run mkdir -p "$BACKUP_DIR"
-            backed_up=1
+            [ "$DRY_RUN" = 1 ] || backed_up=1
         fi
         log "Backing up existing $dst -> $BACKUP_DIR/$d"
-        run mv "$dst" "$BACKUP_DIR/$d"
+        if [ "$DRY_RUN" = 1 ]; then
+            echo "+ mv $dst $BACKUP_DIR/$d"
+        else
+            mv "$dst" "$BACKUP_DIR/$d"
+        fi
     fi
 
     if [ "$SYMLINK" = 1 ]; then
@@ -262,19 +310,23 @@ fi
 if [ "$LAYOUT" = qwerty ]; then
     SWAY_CFG="$CONFIG_DIR/sway/config"
     log "Converting sway config to QWERTY (xkb_layout us, workspace keys 1-0)..."
-    run sed -i \
-        -e 's/xkb_layout fr/xkb_layout us/' \
-        -e '/workspace number/ s/ampersand/1/' \
-        -e '/workspace number/ s/eacute/2/' \
-        -e '/workspace number/ s/quotedbl/3/' \
-        -e '/workspace number/ s/apostrophe/4/' \
-        -e '/workspace number/ s/parenleft/5/' \
-        -e '/workspace number/ s/minus/6/' \
-        -e '/workspace number/ s/egrave/7/' \
-        -e '/workspace number/ s/underscore/8/' \
-        -e '/workspace number/ s/ccedilla/9/' \
-        -e '/workspace number/ s/agrave/0/' \
-        "$SWAY_CFG"
+    if [ "$DRY_RUN" = 1 ]; then
+        echo "+ convert $SWAY_CFG to QWERTY"
+    else
+        sed -i \
+            -e 's/xkb_layout fr/xkb_layout us/' \
+            -e '/workspace number/ s/ampersand/1/' \
+            -e '/workspace number/ s/eacute/2/' \
+            -e '/workspace number/ s/quotedbl/3/' \
+            -e '/workspace number/ s/apostrophe/4/' \
+            -e '/workspace number/ s/parenleft/5/' \
+            -e '/workspace number/ s/minus/6/' \
+            -e '/workspace number/ s/egrave/7/' \
+            -e '/workspace number/ s/underscore/8/' \
+            -e '/workspace number/ s/ccedilla/9/' \
+            -e '/workspace number/ s/agrave/0/' \
+            "$SWAY_CFG"
+    fi
     if [ "$SYMLINK" = 1 ]; then
         warn "--symlink mode: this edited the repo's own sway/config (git will show it as modified)."
     fi

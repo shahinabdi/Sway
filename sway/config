@@ -1,7 +1,7 @@
 ### ~/.config/sway/config
-### Minimal, dark, blurry Sway setup — Fedora Sway Spin inspired, cleaner & faster.
+### Minimal, dark, solid Sway setup — swayfx-fedora inspired (no blur, theme colors only).
 ###
-### REQUIRES SwayFX (not vanilla sway) for: blur, corner_radius, shadows.
+### REQUIRES SwayFX (not vanilla sway) for: corner_radius, shadows.
 ### SwayFX is a drop-in fork of sway — same config syntax, same binary name.
 ###   yay -S swayfx
 ### Vanilla sway will fail to parse the "blur" / "corner_radius" / "shadow" lines below.
@@ -11,7 +11,7 @@
 ###   sudo pacman -S waybar wofi alacritty wl-clipboard xdg-desktop-portal-wlr \
 ###                   xdg-desktop-portal xorg-xwayland grim slurp swappy swaylock-effects swayidle \
 ###                   brightnessctl playerctl pipewire pipewire-pulse wireplumber \
-###                   polkit-gnome ttf-jetbrains-mono-nerd ttf-firacode-nerd jq starship
+###                   polkit-gnome jq starship
 ###   yay -S swayfx awww mako
 
 # ─────────────────────────────────────────────
@@ -29,6 +29,7 @@ set $screenshot ~/.config/sway/scripts/screenshot.sh
 # ─────────────────────────────────────────────
 exec awww-daemon
 exec_always ~/.config/awww/wallpaper.sh
+exec waybar
 exec mako
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
@@ -66,40 +67,43 @@ input "type:touchpad" {
 }
 
 # ─────────────────────────────────────────────
-# Appearance — dark palette, neon blue accent
+# Appearance — dark navy palette, steel-blue accent
 # ─────────────────────────────────────────────
-font pango:JetBrainsMono Nerd Font 10
+font pango:JetBrainsMono Nerd Font Mono 10
 
 # class                 border    bg       text     indicator  child_border
-client.focused           #7dcfff  #1a1b26  #c0caf5  #7dcfff    #7dcfff
-client.focused_inactive  #3b4261  #1a1b26  #c0caf5  #3b4261    #3b4261
-client.unfocused         #16171f  #16171f  #565f89  #16171f    #16171f
-client.urgent            #f7768e  #1a1b26  #f7768e  #f7768e    #f7768e
+client.focused           #69a7ff  #121a26  #d6deea  #69a7ff    #69a7ff
+client.focused_inactive  #273344  #121a26  #d6deea  #273344    #273344
+client.unfocused         #0b111a  #0b111a  #7d90ab  #0b111a    #0b111a
+client.urgent             #e6a567  #121a26  #e6a567  #e6a567    #e6a567
 
 default_border pixel 2
 default_floating_border pixel 2
-smart_borders on
+smart_borders off
 
 gaps inner 8
-gaps outer 2
-smart_gaps on
+gaps outer 8
+smart_gaps off
 
-# [SWAYFX ONLY] — soft rounded corners + real background blur + subtle shadow
-corner_radius 10
-blur enable
+# [SWAYFX ONLY] — soft rounded corners + subtle shadow, no blur (solid theme colors)
+corner_radius 8
+blur disable
 blur_xray disable
 blur_passes 2
-blur_radius 5
+blur_radius 3
 shadows enable
 shadows_on_csd disable
-shadow_blur_radius 15
-shadow_color #00000055
+shadow_blur_radius 12
+shadow_color #00000066
 
-# ─────────────────────────────────────────────
-# Bar — waybar handles rendering, sway just launches/manages it
-# ─────────────────────────────────────────────
-bar {
-    swaybar_command waybar
+# GTK CSS border-radius only paints rounded corners, it can't clip the actual
+# Wayland surface, so the bar's real rectangular edges leaked through as black.
+# layer_effects rounds the surface itself at the compositor level instead.
+layer_effects "waybar" {
+    corner_radius 8
+    shadows enable
+    shadow_blur_radius 12
+    shadow_color #00000066
 }
 
 # ─────────────────────────────────────────────

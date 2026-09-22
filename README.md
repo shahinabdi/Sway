@@ -1,6 +1,6 @@
 # sway-configs-arch
 
-A minimal, dark, blurry [SwayFX](https://github.com/WillPower3309/swayfx) desktop for Arch Linux / CachyOS — inspired by the Fedora Sway Spin, but cleaner and faster. Neon-blue-on-dark-navy palette (Tokyo Night colors) applied consistently across the window manager, bar, launcher, notifications, and lockscreen.
+A minimal, dark, blurry [SwayFX](https://github.com/WillPower3309/swayfx) desktop for Arch Linux / CachyOS — themed after [swayfx-fedora](https://github.com/shahinabdi/swayfx-fedora). Its navy, steel-blue, and warm amber palette is applied consistently across the window manager, bar, launcher, notifications, and terminal.
 
 > **Note:** these configs require **SwayFX**, not vanilla sway, for blur, rounded corners, and shadows. SwayFX is a drop-in fork with the same config syntax. If you want vanilla sway, delete the block marked `[SWAYFX ONLY]` in `sway/config`.
 
@@ -11,7 +11,7 @@ A minimal, dark, blurry [SwayFX](https://github.com/WillPower3309/swayfx) deskto
 | Component | Role | Config |
 |---|---|---|
 | [SwayFX](https://github.com/WillPower3309/swayfx) | Window manager (blur, rounded corners, shadows) | [sway/config](sway/config) |
-| [Alacritty](https://github.com/alacritty/alacritty) | Terminal (Nord palette, FiraCode Nerd Font) | [alacritty/alacritty.toml](alacritty/alacritty.toml) |
+| [Alacritty](https://github.com/alacritty/alacritty) | Terminal (swayfx-fedora palette, JetBrains Mono Nerd Font) | [alacritty/alacritty.toml](alacritty/alacritty.toml) |
 | [Starship](https://starship.rs) | Shell prompt (bracketed-segments preset, generated at install) | `~/.config/starship/alacritty.toml` |
 | [Waybar](https://github.com/Alexays/Waybar) | Status bar | [waybar/](waybar/) |
 | [Wofi](https://hg.sr.ht/~scoopta/wofi) | App launcher + power menu | [wofi/](wofi/) |
@@ -34,6 +34,7 @@ cd sway-configs-arch
 The installer:
 
 - installs missing packages from the official repos, and from the AUR via `yay`/`paru` if available (`swayfx`, `awww`, …),
+- downloads and installs [JetBrains Mono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.zip) into `~/.local/share/fonts/JetBrainsMono`, refreshing the font cache and removing stale matching files,
 - backs up any existing `~/.config/{sway,waybar,mako,awww,wofi,alacritty}` to `~/.config-backup-<timestamp>` — nothing is silently overwritten,
 - copies the configs into `~/.config` and marks the scripts executable,
 - creates `~/Pictures/Wallpapers` and `~/Pictures/Screenshots`, installing the bundled `current.jpg` as wallpaper if you don't have one yet (existing wallpapers are never replaced),
