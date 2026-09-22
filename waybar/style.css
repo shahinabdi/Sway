@@ -13,14 +13,12 @@
     min-height: 0;
 }
 
-/* Compositor (layer_effects in sway/config) clips the real surface corners now. */
 window#waybar {
     background: #0b111a;
 }
 
 #waybar {
     background: #0b111a;
-    border-radius: 8px;
     border: 1px solid #273344;
     color: #d6deea;
 }
@@ -48,7 +46,6 @@ window#waybar {
 #workspaces button {
     padding: 0 10px;
     margin: 0 2px;
-    border-radius: 8px;
     color: #7d90ab;
     background: transparent;
     transition: background-color 0.15s ease, color 0.15s ease;
@@ -72,7 +69,6 @@ window#waybar {
 #mode {
     background-color: rgba(230, 165, 103, 0.15);
     color: #e6a567;
-    border-radius: 6px;
 }
 
 #clock {
@@ -103,7 +99,6 @@ window#waybar {
 #custom-power {
     margin-right: 12px;
     padding: 0 12px;
-    border-radius: 8px;
     color: #e6a567;
     transition: background-color 0.15s ease;
 }
@@ -115,7 +110,6 @@ window#waybar {
 tooltip {
     background-color: rgba(18, 26, 38, 0.96);
     border: 1px solid #273344;
-    border-radius: 8px;
 }
 
 tooltip label {

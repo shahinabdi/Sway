@@ -96,16 +96,6 @@ shadows_on_csd disable
 shadow_blur_radius 12
 shadow_color #00000066
 
-# GTK CSS border-radius only paints rounded corners, it can't clip the actual
-# Wayland surface, so the bar's real rectangular edges leaked through as black.
-# layer_effects rounds the surface itself at the compositor level instead.
-layer_effects "waybar" {
-    corner_radius 8
-    shadows enable
-    shadow_blur_radius 12
-    shadow_color #00000066
-}
-
 # ─────────────────────────────────────────────
 # Keybindings
 # ─────────────────────────────────────────────
