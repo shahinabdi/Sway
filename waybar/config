@@ -1,12 +1,10 @@
-// ~/.config/waybar/config
-// Minimal top bar: workspaces, clock, system stats, tray, power menu.
 {
     "layer": "top",
     "position": "top",
-    "height": 36,
-    "margin-top": 8,
-    "margin-left": 8,
-    "margin-right": 8,
+    "height": 42,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
     "spacing": 0,
 
     "modules-left": ["sway/workspaces", "sway/mode"],
@@ -70,7 +68,7 @@
     },
 
     "tray": {
-        "icon-size": 16,
+        "icon-size": 22,
         "spacing": 10
     },
 

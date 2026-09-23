@@ -77,16 +77,16 @@ client.focused_inactive  #273344  #121a26  #d6deea  #273344    #273344
 client.unfocused         #0b111a  #0b111a  #7d90ab  #0b111a    #0b111a
 client.urgent             #e6a567  #121a26  #e6a567  #e6a567    #e6a567
 
-default_border pixel 2
-default_floating_border pixel 2
+default_border pixel 1
+default_floating_border pixel 0
 smart_borders off
 
-gaps inner 8
-gaps outer 8
-smart_gaps off
+gaps inner 10
+gaps outer 5
+smart_gaps on
 
 # [SWAYFX ONLY] — soft rounded corners + subtle shadow, no blur (solid theme colors)
-corner_radius 8
+corner_radius 2
 blur disable
 blur_xray disable
 blur_passes 2
