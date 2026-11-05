@@ -14,11 +14,12 @@ body:
       description: Which part of the setup is affected?
       options:
         - sway config
-        - waybar
-        - wofi
-        - mako
-        - lockscreen (swaylock)
-        - wallpaper (awww)
+        - bar (quickshell)
+        - settings panel (keybinds, rules, layout, displays)
+        - launcher / command menu
+        - notifications (dunst)
+        - lockscreen
+        - wallpaper picker / theming
         - screenshots
         - install.sh
         - other / not sure
@@ -29,7 +30,7 @@ body:
     attributes:
       label: What happened?
       description: A clear description of the bug, and what you expected instead.
-      placeholder: e.g. waybar doesn't start after login...
+      placeholder: e.g. the bar doesn't start after login...
     validations:
       required: true
   - type: textarea

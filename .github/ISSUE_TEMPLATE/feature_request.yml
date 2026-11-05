@@ -8,7 +8,7 @@ body:
     attributes:
       label: What problem would this solve?
       description: Describe the motivation — what's missing or awkward today?
-      placeholder: e.g. There's no keybinding for toggling the waybar...
+      placeholder: e.g. There's no keybinding for toggling the night light...
     validations:
       required: true
   - type: textarea
